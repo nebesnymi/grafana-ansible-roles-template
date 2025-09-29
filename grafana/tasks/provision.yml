@@ -1,0 +1,25 @@
+- name: Create influxdb datasource
+  community.grafana.grafana_datasource:
+    name: "localhost-influxdb"
+    grafana_url: http://{{ grafana_ip }}:3000
+    grafana_user: "{{ grafana_admin }}"
+    grafana_password: "{{ grafana_password }}"
+    org_id: "1"
+    ds_type: "influxdb"
+    ds_url: "http://localhost:8086"
+    is_default: true
+
+    additional_json_data:
+      version: "Flux"
+      organization: "telegraf"
+      defaultBucket: "telegraf"
+    additional_secure_json_data:
+      token: "{{ influx_token }}"
+
+- name: Import Grafana dashboard
+  community.grafana.grafana_dashboard:
+    grafana_url: http://{{ grafana_ip }}:3000
+    grafana_user: "{{ grafana_admin }}"
+    grafana_password: "{{ grafana_password }}"
+    dashboard_id: 15650
+    dashboard_revision: 1

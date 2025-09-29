@@ -1,0 +1,10 @@
+- name: Install and configure Grafana
+  hosts: grafana
+  become: yes
+  vars_files:
+    - secrets.yml
+
+  roles:
+    - influxdb
+    - telegraf
+    - grafana
