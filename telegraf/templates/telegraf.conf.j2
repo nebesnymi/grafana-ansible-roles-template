@@ -14,8 +14,8 @@
 [[outputs.influxdb_v2]]
   urls = ["http://localhost:8086"]
   bucket = "telegraf"
-  token = "{{ influxdb_token }}"
-  organization = "{{ influxdb_org }}"
+  token = "{{ influx_token }}"
+  organization = "{{ influx_org }}"
 
 [[inputs.cpu]]
   percpu = true

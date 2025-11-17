@@ -34,6 +34,10 @@
   notify:
     - Enable and start Grafana service
 
+- name: Restart Grafana if it need
+  ansible.builtin.meta:
+    flush_handlers
+
 - name: Provision block
   block:
   - include_tasks: provision.yml

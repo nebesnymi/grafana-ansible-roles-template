@@ -11,7 +11,7 @@
 
     additional_json_data:
       version: "Flux"
-      organization: "telegraf"
+      organization: "practicum"
       defaultBucket: "telegraf"
     additional_secure_json_data:
       token: "{{ influx_token }}"
@@ -21,5 +21,5 @@
     grafana_url: http://{{ grafana_ip }}:3000
     grafana_user: "{{ grafana_admin }}"
     grafana_password: "{{ grafana_password }}"
-    dashboard_id: 15650
+    dashboard_id: 24405
     dashboard_revision: 1

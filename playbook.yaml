@@ -1,34 +1,10 @@
-- name: Install and configure Grafana
+- name: Install and configure monitoring stack
   hosts: first_server
   become: yes
+  vars_files:
+    - secrets.yml
 
-  vars:
-    grafana_version: 12.1.0
-
-  tasks:
-    - name: Check if Grafana installed
-      command: which grafana-server
-      register: grafana_installed
-      ignore_errors: yes
-
-    - name: Check Grafana deb link correct
-      uri:
-        url: https://dl.grafana.com/oss/release/grafana_{{ grafana_version }}_amd64.deb
-        method: HEAD
-        return_content: false
-      register: grafana_url_avalible
-      ignore_errors: yes
-
-    - name: Installing Grafana for debian
-      block:
-        - name: Install Grafana package
-          apt:
-            update_cache: yes
-            deb: https://dl.grafana.com/oss/release/grafana_{{ grafana_version }}_amd64.deb
-
-        - name: Enable and start Grafana service
-          systemd_service:
-            name: grafana-server
-            state: started
-            enabled: yes
-      when: grafana_installed.rc != 0 and ansible_os_family == "Debian" and grafana_url_avalible.status == 200
+  roles:
+    - influxdb
+    - telegraf
+    - grafana

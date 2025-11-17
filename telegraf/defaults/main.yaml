@@ -1,2 +1,2 @@
-influxdb_token: token
-influxdb_org: telegraf
+influx_token: practicum-token
+influx_org: practicum
