@@ -3,6 +3,6 @@ all:
     practicum_servers:
       hosts:
         first_server:
-          ansible_host: 51.250.73.14
+          ansible_host: 84.252.129.228
         second_server:
-          ansible_host: 158.160.76.146
+          ansible_host: 158.160.70.105

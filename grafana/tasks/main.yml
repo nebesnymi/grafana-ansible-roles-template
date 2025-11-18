@@ -10,14 +10,14 @@
     apt:
       update_cache: yes
       deb: https://dl.grafana.com/oss/release/grafana_{{ grafana_version }}_amd64.deb
-    when: grafana_installed.rc == 0 and ansible_os_family == "Debian"
+    when: grafana_installed.rc == 1 and ansible_os_family == "Debian"
 
   - name: Start Grafana after install
     systemd_service:
       name: grafana-server
       state: started
       enabled: yes
-    when: grafana_installed.rc == 0 and ansible_os_family == "Debian"
+    when: grafana_installed.rc == 1 and ansible_os_family == "Debian"
 
   rescue:
   - name: Install error
@@ -33,6 +33,10 @@
     mode: '0640'
   notify:
     - Enable and start Grafana service
+
+- name: Restart Grafana if it need before provision
+  meta:
+    flush_handlers
 
 - name: Provision block
   block:

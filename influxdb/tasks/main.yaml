@@ -8,12 +8,12 @@
  
   - name: Add InfluxDB repository
     apt_repository:
-      repo: "deb https://repos.influxdata.com/{{ ansible_distribution | lower }} {{ ansible_distribution_release }} stable"
+      repo: "deb https://repos.influxdata.com/debian stable main"
       state: present
       filename: influxdata
 
   - name: Install InfluxDB
-    ansible.builtin.apt:
+    apt:
       name: influxdb2
       update_cache: yes
     notify: restart influxdb
@@ -26,3 +26,15 @@
       group: influxdb
       mode: 0755
   when: ansible_os_family == "Debian"
+
+- name: Restart influx if it need before provision
+  meta:
+    flush_handlers
+
+
+#
+# Задание 3
+#
+#- name: Provision influx
+#  command: ...
+
