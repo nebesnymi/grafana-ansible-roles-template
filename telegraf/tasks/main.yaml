@@ -26,12 +26,11 @@
       group: root
       mode: 0755
 
-  - name: Configure Telegraf
-    template:
-      src: telegraf.conf.j2
-      dest: /etc/telegraf/telegraf.conf
-      owner: root
-      group: root
-      mode: 0644
-    notify: restart telegraf
+#
+# Задание 2
+# 
+#  - name: Configure Telegraf
+#    template:
+#      ...
+
   when: ansible_os_family == "Debian"

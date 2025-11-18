@@ -31,16 +31,10 @@
   meta:
     flush_handlers
 
-- name: Provision influx
-  command: >
-    influx setup
-    --username {{ influx_username }}
-    --password '{{ influx_password }}'
-    --org '{{ influx_org }}'
-    --bucket '{{ influx_bucket }}'
-    --retention 1h
-    --token '{{ influx_token }}'
-    --force
-    && touch /var/lib/influxdb/initialized
-  args:
-    creates: /var/lib/influxdb/initialized
+
+#
+# Задание 3
+#
+#- name: Provision influx
+#  command: ...
+

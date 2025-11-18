@@ -5,6 +5,6 @@
     - secrets.yml
 
   roles:
-    # - influxdb
-    # - telegraf
+    - influxdb
+    - telegraf
     - grafana
