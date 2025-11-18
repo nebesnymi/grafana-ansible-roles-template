@@ -1,5 +1,5 @@
 - name: Create influxdb datasource
-  community.grafana.grafana_datasource:
+  grafana_datasource:
     name: "localhost-influxdb"
     grafana_url: http://{{ grafana_ip }}:3000
     grafana_user: "{{ grafana_admin }}"
@@ -8,18 +8,28 @@
     ds_type: "influxdb"
     ds_url: "http://localhost:8086"
     is_default: true
+    uid: "P39F8580EFE7"
 
     additional_json_data:
       version: "Flux"
       organization: "practicum"
       defaultBucket: "telegraf"
+      httpMode: "POST"
     additional_secure_json_data:
       token: "{{ influx_token }}"
 
+- name: Copy dashboard file
+  copy:
+    src: "files/server-dashboard.json"
+    dest: "/tmp/server-dashboard.json"
+    mode: "0644"
+
 - name: Import Grafana dashboard
-  community.grafana.grafana_dashboard:
+  grafana_dashboard:
     grafana_url: http://{{ grafana_ip }}:3000
     grafana_user: "{{ grafana_admin }}"
     grafana_password: "{{ grafana_password }}"
-    dashboard_id: 24405
-    dashboard_revision: 1
+    state: present
+    commit_message: Updated by ansible
+    overwrite: true
+    path: /tmp/server-dashboard.json

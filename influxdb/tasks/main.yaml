@@ -27,8 +27,12 @@
       mode: 0755
   when: ansible_os_family == "Debian"
 
+- name: Restart influx if it need before provision
+  meta:
+    flush_handlers
+
 - name: Provision influx
-  ansible.builtin.command: >
+  command: >
     influx setup
     --username {{ influx_username }}
     --password '{{ influx_password }}'
@@ -37,5 +41,6 @@
     --retention 1h
     --token '{{ influx_token }}'
     --force
+    && touch /var/lib/influxdb/initialized
   args:
     creates: /var/lib/influxdb/initialized
