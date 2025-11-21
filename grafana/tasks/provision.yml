@@ -17,6 +17,7 @@
       httpMode: "POST"
     additional_secure_json_data:
       token: "{{ influx_token }}"
+  timeout: 60
 
 - name: Copy dashboard file
   copy:
@@ -33,3 +34,4 @@
     commit_message: Updated by ansible
     overwrite: true
     path: /tmp/server-dashboard.json
+  timeout: 60
