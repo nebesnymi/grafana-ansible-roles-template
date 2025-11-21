@@ -11,12 +11,14 @@
       repo: "deb https://repos.influxdata.com/debian stable main"
       state: present
       filename: influxdata
+    timeout: 60
 
   - name: Install InfluxDB
     apt:
       name: influxdb2
       update_cache: yes
     notify: restart influxdb
+    timeout: 60
 
   - name: Create data directory
     file:
