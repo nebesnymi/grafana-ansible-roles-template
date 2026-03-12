@@ -36,11 +36,11 @@
 #      ...
   - name: Configure Telegraf
     template:
-      src:  ~/.ansible/ansible_homework/telegraf/templates/telegraf.conf
+      src:  ~/.ansible/ansible_homework/telegraf/templates/telegraf.conf.j2
       dest: /etc/telegraf/telegraf.conf
       owner: root
       group: root
-      mode: '0640'
+      mode: 0755
     notify:
       - restart telegraf
 
