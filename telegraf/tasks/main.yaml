@@ -3,12 +3,12 @@
   block:
   - name: Install Telegraf GPG key
     apt_key:
-      url: "https://repos.influxdata.com/influxdata-archive_compat.key"
+      url: "https://repos.influxdata.com/influxdata-archive.key"
       state: present
 
   - name: Add Telegraf repository
     apt_repository:
-      repo: "deb https://repos.influxdata.com/debian stable stable"
+      repo: "deb https://repos.influxdata.com/debian stable main"
       state: present
       filename: influxdata
     timeout: 60
