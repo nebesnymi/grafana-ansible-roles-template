@@ -1,10 +1,10 @@
 - name: Install and configure monitoring stack
-  hosts: first_server
+  hosts: second_server
   become: yes
   vars_files:
     - secrets.yml
 
   roles:
-    - influxdb
+#    - influxdb
     - telegraf
     - grafana

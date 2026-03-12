@@ -34,5 +34,14 @@
 #  - name: Configure Telegraf
 #    template:
 #      ...
+  - name: Configure Telegraf
+    template:
+      src:  ~/.ansible/ansible_homework/telegraf/templates/telegraf.conf
+      dest: /etc/telegraf/telegraf.conf
+      owner: root
+      group: root
+      mode: '0640'
+    notify:
+      - restart telegraf
 
   when: ansible_os_family == "Debian"
