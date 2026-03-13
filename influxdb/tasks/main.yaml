@@ -5,7 +5,7 @@
     apt_key:
       url: "https://repos.influxdata.com/influxdata-archive.key"
       state: present
- 
+
   - name: Add InfluxDB repository
     apt_repository:
       repo: "deb https://repos.influxdata.com/debian stable main"
@@ -33,6 +33,14 @@
   meta:
     flush_handlers
 
+#Check Influx setup
+- name: Check if InfluxDB initial setup is allowed
+  uri:
+    url: "http://{{ influx_ip }}:8086/api/v2/setup"
+    method: GET
+    return_content: true
+    status_code: 200
+  register: influx_setup_status
 
 #
 # Задание 3
@@ -40,3 +48,30 @@
 #- name: Provision influx
 #  command: ...
 
+
+#Provision Influx task
+- name: Provision influx
+  uri:
+    url: "http://{{ influx_ip }}:8086/api/v2/setup"
+    method: POST
+    body:
+      org: "{{ influx_org }}"
+      bucket: "{{ influx_bucket }}"
+      username: "{{ influx_username }}"
+      password: "{{ influx_password }}"
+      token: "{{ influx_token }}"
+    body_format: json
+  when: influx_setup_status.json.allowed
+
+
+#- name: Provision influx
+#  command: >
+#    influx setup
+#    --username {{ influx_username }}
+#    --password '{{ influx_password }}'
+#    --org '{{ influx_org }}'
+#    --bucket '{{ influx_bucket }}'
+#    --retention 1h
+#    --token '{{ influx_token }}'
+#    --force
+#  when: influx_setup_status.json.allowed
